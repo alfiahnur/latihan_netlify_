@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi Sampah & Lingkungan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS RESET & VARIBLES */
+        :root {
+            --primary-color: #4CAF50; /* Hijau Utama */
+            --secondary-color: #6AA84F; /* Hijau Sekunder */
+            --light-bg: #F5F5F5;
+            --text-color: #333;
+            --white: #FFFFFF;
+            --green-light: #C8E6C9; /* Untuk ikon/highlight */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        /* UTILITY CLASSES */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HEADER & NAVBAR */
+        .header-top {
+            background-color: var(--white);
+            border-bottom: 1px solid #ddd;
+        }
+
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background-color: var(--green-light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            color: var(--primary-color);
+            font-size: 1.5em; /* Icon for recycle/leaf */
+        }
+
+        .nav-links-top a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .search-icon {
+            margin-left: 20px;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+        
+        /* MAIN NAVIGATION */
+        .navbar-main {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .navbar-main .container {
+            display: flex;
+            padding: 10px 0;
+        }
+
+        .nav-item {
+            margin-right: 30px;
+            position: relative;
+            padding: 5px 0;
+            cursor: pointer;
+        }
+
+        .nav-item a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 400;
+        }
+
+        .nav-item.dropdown:after {
+            content: '▼';
+            font-size: 0.7em;
+            margin-left: 5px;
+        }
+        
+        /* HERO/HEADER SECTION */
+        .hero-section {
+            background-color: var(--white);
+            padding: 40px 0;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-main {
+            flex: 2;
+        }
+
+        .hero-main h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .animate-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .hero-card {
+            flex: 1;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .hero-card h2 {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        
+        .card-image-placeholder {
+            width: 100%;
+            height: 100px;
+            background-color: #eee;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            /* Placeholder for the image of bins */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50"><rect fill="%23e0e0e0" width="100" height="50"/><path d="M50 5 L50 45 M50 25 L70 15 M50 25 L70 35 M50 25 L30 15 M50 25 L30 35" stroke="%234CAF50" stroke-width="2" fill="none"/></svg>');
+            background-size: cover;
+        }
+        
+        .image-caption {
+            font-size: 0.7em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* D2-CONTAINER SECTION */
+        .d2-container-section {
+            padding: 40px 0;
+        }
+
+        .d2-container-section h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        .info-icon {
+            font-size: 1.2em;
+            color: var(--primary-color);
+            margin-left: 5px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            border-top: 5px solid var(--primary-color); /* Add a top border for visual weight */
+        }
+
+        .feature-card h3 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.85em;
+            color: #666;
+        }
+        
+        .card-icon {
+            font-size: 2em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* ACTION LIST SECTION */
+        .action-list-section {
+            padding-bottom: 40px;
+        }
+
+        .action-list-header h2 {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+        
+        .action-list-header p {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .action-list-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .action-item-card {
+            background-color: var(--white);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .action-item-card h4 {
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .item-image-placeholder {
+            width: 100%;
+            height: 80px;
+            background-color: var(--green-light);
+            border-radius: 4px;
+            /* Placeholder for the image of specific bins */
+             background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50"><rect fill="%23C8E6C9" width="100" height="50"/><rect x="5" y="10" width="25" height="35" fill="%236AA84F"/><rect x="35" y="10" width="25" height="35" fill="%234CAF50"/><rect x="65" y="10" width="25" height="35" fill="%2338761D"/></svg>');
+            background-size: cover;
+        }
+
+        /* FOOTER */
+        .footer-social {
+            background-color: var(--white);
+            padding: 15px 0;
+            border-top: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .social-icons-footer {
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .social-icon {
+            font-size: 1.5em;
+            margin: 0 10px;
+            color: var(--primary-color);
+        }
+
+        .footer-content {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .footer-content p {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+
+        /* LARD-CONTAINER (The very bottom bar) */
+        .bottom-bar {
+            background-color: #38761D; /* Darker green */
+            color: var(--white);
+            padding: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-top">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">♻</span>
+                Edukasi Sampah & Lingkungan
+            </div>
+            <div class="nav-links-top">
+                <a href="#">Beranda</a>
+                <a href="#">Tentang Kami</a>
+                <a href="#">Kontak</a>
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar-main">
+        <div class="container">
+            <div class="nav-item"><a href="#">Index Utama</a></div>
+            <div class="nav-item"><a href="#">Permintaan</a></div>
+            <div class="nav-item dropdown"><a href="#">Pencapaian</a></div>
+            <div class="nav-item"><a href="#">Marmug</a></div>
+            <div class="nav-item"><a href="#">Akselerasi</a></div>
+            <div class="nav-item"><a href="#">Setujui</a></div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-main">
+                    <h1>Edukasi Sampah & Lingkungan</h1>
+                    <button class="animate-btn">Pelajari</button>
+                </div>
+                <div class="hero-card">
+                    <div class="card-image-placeholder"></div>
+                    <h2>Daftar Aksi & Penghargaan 22.5 Poin</h2>
+                    <p>Etem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor.</p>
+                    <p class="image-caption">http://source.lorem.ipsum/loremipsum.doen</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="d2-container-section">
+            <h2>22 D2-Kontainer <span class="info-icon">ⓘ</span></h2>
+            <div class="feature-grid">
+                
+                <div class="feature-card">
+                    <span class="card-icon">♻</span>
+                    <h3>Rekomendasi H3</h3>
+                    <p>Hemat Iparam doltan ullamcorper iballey moaan isaie dolor logot olusan ol boidas.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="card-icon">🌱</span>
+                    <h3>Kesadaran H3</h3>
+                    <p>Hem Iparm bairvit tan dor salam gwilian pengalian tig silfvagn basidom.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="card-icon">📚</span>
+                    <h3>Studi H3</h3>
+                    <p>Hem Iparm ike sirtan tar seduas kg vitan copaetobuan, mejisniik namobling parhel.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="card-icon">🧾</span>
+                    <h3>Aemanger</h3>
+                    <p>Hem Ipertan doh tan der rode aliteraovaen pitampalkan tigal aap proinan.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="action-list-section">
+            <div class="action-list-header">
+                <h2>Action-List</h2>
+                <p>Deskripsi singkat: Dengan dikonsentrasi dolor texuip tan merg exerci kuan an ditrokiran pelalap.</p>
+            </div>
+            
+            <div class="action-list-grid">
+                
+                <div class="action-item-card">
+                    <h4>10 Poin Detles</h4>
+                    <div class="item-image-placeholder"></div>
+                </div>
+
+                <div class="action-item-card">
+                    <h4>20 Poin Detles</h4>
+                    <div class="item-image-placeholder"></div>
+                </div>
+
+                <div class="action-item-card">
+                    <h4>20 Poin Detles</h4>
+                    <div class="item-image-placeholder"></div>
+                </div>
+
+                <div class="action-item-card">
+                    <h4>32 Poin Detles</h4>
+                    <div class="item-image-placeholder"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <hr>
+        
+        <section class="footer-social">
+            <h2>Lard-containe ♻</h2>
+            <div class="social-icons-footer">
+                <span class="social-icon">ⓕ</span>
+                <span class="social-icon">ⓣ</span>
+                <span class="social-icon">ⓘ</span>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>Index.html</p>
+            <p>Fooroor Content</p>
+            <p>© Copyright 2025 All Rights Reserved.</p>
+        </div>
+        <div class="bottom-bar">
+            <p>Edeof Sampah & Linguluoan - Semua hak cipta dilindungi</p>
+        </div>
+    </footer>
+
+</body>
+</html>
